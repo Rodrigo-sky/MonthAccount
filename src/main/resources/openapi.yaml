@@ -8,6 +8,7 @@ paths:
     get:
       summary: Pega a conta
       operationId: getConta
+
       tags:
         - internal
       responses:
