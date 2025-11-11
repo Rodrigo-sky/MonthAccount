@@ -1,13 +1,13 @@
 openapi: 3.0.1
 info:
-  title: API de Teste de Contas
+  title: API para calcular o saldo devedor entre as partes envolvidas
   description: API para gerenciar contas de teste.
   version: 1.0.0
 paths:
   /api/conta:
     get:
       summary: Pega a conta
-      operationId: getConta # Isso vai virar o nome do método na interface
+      operationId: getConta
       tags:
         - internal
       responses:
