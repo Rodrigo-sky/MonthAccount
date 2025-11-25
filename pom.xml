@@ -39,27 +39,6 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
-        <!-- Lombok -->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <optional>true</optional>
-        </dependency>
-
-        <!-- Swagger/Doc -->
-        <dependency>
-            <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.8.14</version>
-        </dependency>
-
-        <!-- https://mvnrepository.com/artifact/org.openapitools/jackson-databind-nullable -->
-        <dependency>
-            <groupId>org.openapitools</groupId>
-            <artifactId>jackson-databind-nullable</artifactId>
-            <version>0.2.8</version>
-        </dependency>
-
         <!-- Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -74,21 +53,6 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.openapitools</groupId>
-                <artifactId>openapi-generator-maven-plugin</artifactId>
-                <version>7.17.0</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>org.slf4j</groupId>
-                        <artifactId>slf4j-simple</artifactId>
-                    </exclusion>
-                </exclusions>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
 
     <build>
@@ -117,46 +81,6 @@
                 <configuration>
                     <mainClass>com.accountmonth.AccountMonthApplication</mainClass>
                 </configuration>
-            </plugin>
-
-            <!-- OpenAPI Generator -->
-            <plugin>
-                <groupId>org.openapitools</groupId>
-                <artifactId>openapi-generator-maven-plugin</artifactId>
-                <version>7.17.0</version>
-                <executions>
-                    <execution>
-                        <id>generate-openapi</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
-                        <configuration>
-                            <inputSpec>${project.basedir}/src/main/resources/openapi.yaml</inputSpec>
-                            <generatorName>spring</generatorName>
-                            <apiPackage>com.accountmonth.gen.api</apiPackage>
-                            <modelPackage>com.accountmonth.gen.model</modelPackage>
-                            <output>${project.build.directory}/generated-sources/openapi</output>
-                            <configOptions>
-                                <modelNameSuffix>Response</modelNameSuffix>
-                                <interfaceOnly>true</interfaceOnly>
-                                <skipOverwrite>true</skipOverwrite>
-                                <skipDefaultInterface>true</skipDefaultInterface>
-                                <useTags>true</useTags>
-                                <useSpringBoot3>true</useSpringBoot3>
-                                <generateApiTests>false</generateApiTests>
-                                <generateApiDocumentation>false</generateApiDocumentation>
-                                <additionalModelTypeAnnotations>
-                                    @lombok.Data
-                                    @lombok.Builder
-                                    @lombok.NoArgsConstructor
-                                    @lombok.AllArgsConstructor
-                                </additionalModelTypeAnnotations>
-                                <useLombokAnnotations>true</useLombokAnnotations>
-                            </configOptions>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
 
             <!-- Adiciona o diretório gerado ao classpath -->
