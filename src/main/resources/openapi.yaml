@@ -1,0 +1,103 @@
+openapi: 3.0.1
+info:
+  title: API de Divisão de Despesas
+  description: API para registrar despesas e calcular o saldo entre participantes.
+  version: 1.0.0
+
+paths:
+  /despesas:
+    post:
+      summary: Registra uma nova despesa
+      tags: [Despesas]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NovaDespesaRequest'
+      responses:
+        '201':
+          description: Despesa criada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DespesaResponse'
+
+  /conta:
+    get:
+      summary: Calcula o balanço entre as pessoas
+      tags: [Conta]
+      operationId: contaGet
+      responses:
+        '200':
+          description: Resultado do cálculo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContaResponse'
+
+components:
+  schemas:
+    NovaDespesaRequest:
+      type: object
+      required: # Adicionado: define o contrato obrigatório
+        - valor
+        - pagadorId
+        - envolvidos
+      properties:
+        valor:
+          type: number
+          format: double # Melhor para dinheiro
+          example: 150.00
+        pagadorId:
+          type: string
+          description: ID ou Nome de quem pagou
+        envolvidos:
+          type: array
+          minItems: 1 # Validação: tem que ter pelo menos 1 envolvido
+          items:
+            type: string
+        descricao:
+          type: string
+        data:
+          type: string
+          format: date
+          example: "2023-10-25"
+
+    DespesaResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid # Dica para o gerador usar UUID
+        valor:
+          type: number
+          format: double
+        # Geralmente retorna-se mais dados aqui para confirmar a gravação
+        descricao:
+            type: string
+        data:
+            type: string
+            format: date
+
+    ContaResponse:
+      type: object
+      properties:
+        transacoes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Transacao"
+
+    Transacao:
+      type: object
+      description: Representa quem deve pagar quem
+      properties:
+        de:
+          type: string
+          description: Quem deve pagar
+        para:
+          type: string
+          description: Quem deve receber
+        valor:
+          type: number
+          format: double
